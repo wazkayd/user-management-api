@@ -1,14 +1,15 @@
 
 const express = require("express");
 const userRoutes = require("./routes/userRoutes");
+const userManagementRoutes = require("./routes/userManagementRoutes");
 
 const app = express();
 
-// Middleware
 app.use(express.json());
 
 // Routes
 app.use("/api/auth", userRoutes);
+app.use("/api/users", userManagementRoutes);
 
 // Test route
 app.get("/", (req, res) => {
